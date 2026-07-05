@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220">
+  <g transform="rotate(-1.5 320 110)">
+    <!-- Hammer glyph -->
+    <g transform="translate(28,18) scale(6.6)">
+      <g transform="rotate(45 12 12)">
+        <rect x="7" y="1.5" width="10" height="7" rx="1.4" fill="#12181f"/>
+        <rect x="10.4" y="8" width="3.2" height="15" rx="1.4" fill="#12181f"/>
+      </g>
+    </g>
+
+    <!-- PRIME TIME wordmark, flat solid color -->
+    <text x="205" y="95" font-family="'Arial Black', Arial, Helvetica, sans-serif" font-weight="900" font-size="58" letter-spacing="1" fill="#2f6fed">PRIME TIME</text>
+
+    <!-- CONTRACTING bar -->
+    <rect x="197" y="112" width="425" height="64" rx="6" fill="#12181f"/>
+    <text x="409" y="157" text-anchor="middle" font-family="'Arial Black', Arial, Helvetica, sans-serif" font-weight="900" font-size="42" letter-spacing="1" fill="#ffffff">CONTRACTING</text>
+  </g>
+</svg>
