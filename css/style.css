@@ -6,6 +6,8 @@
   --navy-light: #123a72;
   --blue: #2f6fed;
   --teal: #5ab0f5;
+  --amber-cta: #f59e0b;        /* conversion accent -- primary CTAs only */
+  --amber-cta-hover: #e0850a;
   --accent-gradient: var(--blue);
   --glossy-gradient: var(--blue);
   --amber: #8fc4f0;
@@ -123,7 +125,7 @@ ul { padding: 0; margin: 0; list-style: none; }
   justify-content: center;
   gap: 8px;
   padding: 14px 26px;
-  border-radius: 999px;
+  border-radius: 4px; /* squared-off to match the architectural hard-shadow style */
   font-weight: 700;
   font-size: 0.96rem;
   border: 2px solid transparent;
@@ -131,15 +133,16 @@ ul { padding: 0; margin: 0; list-style: none; }
   transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, color 0.15s ease;
   text-align: center;
 }
-.btn:active { transform: translateY(1px); }
+.btn:active { transform: translateY(1px) scale(0.985); }
+/* Primary CTA = amber conversion accent with navy text (7:1 contrast, sign-like) */
 .btn-primary {
-  background: var(--blue);
-  color: var(--white);
+  background: var(--amber-cta);
+  color: var(--navy);
   border: 2px solid var(--navy);
   box-shadow: var(--hard-shadow-sm);
 }
-.btn-primary:hover { box-shadow: 5px 5px 0 rgba(10,38,71,0.9); transform: translate(-2px,-2px); }
-.btn-primary:active { box-shadow: 1px 1px 0 rgba(10,38,71,0.9); transform: translate(1px,1px); }
+.btn-primary:hover { background: var(--amber-cta-hover); box-shadow: 5px 5px 0 rgba(10,38,71,0.9); transform: translate(-2px,-2px); }
+.btn-primary:active { box-shadow: 1px 1px 0 rgba(10,38,71,0.9); transform: translate(1px,1px) scale(0.985); }
 .btn-outline {
   background: transparent;
   border-color: rgba(255,255,255,0.55);
@@ -768,6 +771,42 @@ footer a:hover { color: var(--white); }
   border-bottom: 1px solid rgba(255,255,255,0.12);
 }
 .mobile-nav .btn { margin-top: 24px; }
+
+/* Sticky mobile CTA bar (injected via JS in script.js; mobile only) */
+.mobile-cta-bar { display: none; }
+@media (max-width: 760px) {
+  .mobile-cta-bar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 90;
+    display: flex;
+    gap: 10px;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: rgba(255,255,255,0.97);
+    border-top: 2px solid var(--navy);
+    box-shadow: 0 -4px 16px rgba(10,38,71,0.14);
+    backdrop-filter: blur(6px);
+  }
+  .mobile-cta-bar .btn { flex: 1; padding: 13px 12px; font-size: 0.95rem; }
+  body.has-cta-bar { padding-bottom: 78px; }
+  body.nav-open .mobile-cta-bar { display: none; }
+}
+
+/* Scroll-reveal -- hidden state applies ONLY when JS is active (progressive enhancement) */
+html.reveal-on .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+html.reveal-on .reveal.is-visible { opacity: 1; transform: none; }
+
+/* Press feedback on interactive cards */
+.card:active, .work-card:active { transform: translate(-1px,-1px) scale(0.99); }
+
+@media (prefers-reduced-motion: reduce) {
+  html.reveal-on .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  * { scroll-behavior: auto !important; }
+}
 
 /* Responsive */
 @media (max-width: 980px) {
