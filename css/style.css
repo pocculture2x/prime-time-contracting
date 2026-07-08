@@ -1,5 +1,5 @@
 /* Prime Time Contracting -- shared stylesheet */
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Caveat:wght@600;700&display=swap');
+/* Fonts are loaded via <link> in each page <head> (faster than @import). */
 
 :root {
   --navy: #0a2647;
@@ -16,7 +16,7 @@
   --tint-navy: #eef2f7;
   --ink: #12181f;
   --gray-700: #4a5560;
-  --gray-500: #6b7684;
+  --gray-500: #5c6773; /* darkened for WCAG AA contrast on white */
   --gray-300: #d9e0e6;
   --gray-100: #f4f7fa;
   --white: #ffffff;
@@ -85,16 +85,19 @@ ul { padding: 0; margin: 0; list-style: none; }
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--teal);
+  color: #1a78c2; /* accessible teal for light backgrounds */
   margin-bottom: 12px;
 }
 .eyebrow::before {
   content: "";
   width: 22px;
   height: 2px;
-  background: var(--teal);
+  background: #1a78c2;
   display: inline-block;
 }
+/* Brighter teal eyebrow on dark hero backgrounds (contrast holds on navy) */
+.hero .eyebrow, .page-hero .eyebrow, .section-dark .eyebrow { color: var(--teal); }
+.hero .eyebrow::before, .page-hero .eyebrow::before, .section-dark .eyebrow::before { background: var(--teal); }
 
 .section { padding: 88px 0; }
 .section-tight { padding: 56px 0; }

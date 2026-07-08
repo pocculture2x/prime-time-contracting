@@ -5,22 +5,26 @@ document.addEventListener('DOMContentLoaded', function () {
   var toggle = document.querySelector('.nav-toggle');
   var mobileNav = document.querySelector('.mobile-nav');
   if (toggle && mobileNav) {
-    toggle.addEventListener('click', function () {
+    var openNav = function () {
       mobileNav.classList.add('open');
+      toggle.setAttribute('aria-expanded', 'true');
       document.body.style.overflow = 'hidden';
-    });
+    };
+    var closeNav = function () {
+      mobileNav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    };
+    toggle.addEventListener('click', openNav);
     var closeBtn = mobileNav.querySelector('.mobile-nav-close');
     if (closeBtn) {
-      closeBtn.addEventListener('click', function () {
-        mobileNav.classList.remove('open');
-        document.body.style.overflow = '';
-      });
+      closeBtn.addEventListener('click', closeNav);
     }
     mobileNav.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        mobileNav.classList.remove('open');
-        document.body.style.overflow = '';
-      });
+      link.addEventListener('click', closeNav);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeNav();
     });
   }
 
@@ -59,7 +63,12 @@ document.addEventListener('DOMContentLoaded', function () {
       document.body.style.overflow = '';
     };
     document.querySelectorAll('.gallery-photo-grid img').forEach(function (img) {
+      img.setAttribute('tabindex', '0');
+      img.setAttribute('role', 'button');
       img.addEventListener('click', function () { open(img.src, img.alt); });
+      img.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img.src, img.alt); }
+      });
     });
     closeBtn.addEventListener('click', close);
     lightbox.addEventListener('click', function (e) {
